@@ -96,5 +96,6 @@ historic_data = historic_data %>%
 # save out the historic data
 ################################################################################
 
-write_csv(historic_data, file.path("..", "..", "data", "output", 
-                                   "meetings_historic.csv"))
+write_csv(historic_data, file.path("..", "data", "output", "legistar", 
+                                   "meetings",
+                                   paste0(Sys.Date(), "_legistar_meetings.csv")))
