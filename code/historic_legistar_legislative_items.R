@@ -14,8 +14,10 @@ source("../../tokens.R")
 reformat_data = function(d) {
   d = d %>% 
     rename(matter_id = MatterId, 
+           status = MatterStatusName,
            file_num = MatterFile, 
-           enacted_num = MatterEnactmentNumber, 
+           local_law_num = MatterEnactmentNumber, 
+           primary_sponsor = MatterEXText9, 
            type = MatterTypeName, 
            status = MatterStatusName, 
            committee = MatterBodyName, 
@@ -27,10 +29,10 @@ reformat_data = function(d) {
            enacted_date = MatterEnactmentDate, 
            previous_file_num = MatterEXText1, 
            modified_date = MatterLastModifiedUtc)  %>% 
-    select(matter_id, file_num, enacted_num, 
-           committee, name, title,
+    select(matter_id, type, status, file_num, local_law_num, 
+           primary_sponsor, committee, name, 
            intro_date, agenda_date, enacted_date, 
-           previous_file_num, modified_date)
+           previous_file_num, modified_date, title)
   
   return(d)
 }
@@ -39,7 +41,7 @@ reformat_data = function(d) {
 # set up for loop 
 ################################################################################
 
-months = seq(as.Date("1990/1/1"), Sys.Date(), "months")
+months = seq(as.Date("1990/1/1"), Sys.Date()+31, "months")
 months = paste0(months, "T00:00:00")
 
 list_data = as.list(rep(NA, length(months)-1))

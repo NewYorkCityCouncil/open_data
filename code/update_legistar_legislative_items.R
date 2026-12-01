@@ -15,20 +15,25 @@ if (legistar_key == "LEGISTAR_KEY_PLACEHOLDER" || legistar_key == "") stop("Legi
 reformat_data = function(d) {
   d = d %>% 
     rename(matter_id = MatterId, 
+           status = MatterStatusName,
            file_num = MatterFile, 
-           enacted_num = MatterEnactmentNumber, 
+           local_law_num = MatterEnactmentNumber, 
+           primary_sponsor = MatterEXText9, 
+           type = MatterTypeName, 
+           status = MatterStatusName, 
            committee = MatterBodyName, 
            name = MatterName, 
            title = MatterTitle, 
            intro_date = MatterIntroDate, 
            agenda_date = MatterAgendaDate, 
+           passed_date = MatterPassedDate, 
            enacted_date = MatterEnactmentDate, 
            previous_file_num = MatterEXText1, 
-           modified_date = MatterLastModifiedUtc) %>% 
-    select(matter_id, file_num, enacted_num, 
-           committee, name, title,
+           modified_date = MatterLastModifiedUtc)  %>% 
+    select(matter_id, type, status, file_num, local_law_num, 
+           primary_sponsor, committee, name, 
            intro_date, agenda_date, enacted_date, 
-           previous_file_num, modified_date) %>% 
+           previous_file_num, modified_date, title) %>% 
     mutate(across(everything(), as.character))
   
   return(d)

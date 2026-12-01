@@ -39,7 +39,7 @@ reformat_data = function(d) {
 # set up for loop 
 ################################################################################
 
-months = seq(as.Date("1980/1/1"), as.Date(Sys.Date()), "months")
+months = seq(as.Date("1980/1/1"), Sys.Date()+31, "months")
 months = paste0(months, "T00:00:00")
 
 list_data = as.list(rep(NA, length(months)-1))
