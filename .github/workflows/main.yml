@@ -35,6 +35,7 @@ jobs:
         working-directory: code
         env:
           LEGISTAR_KEY: ${{ secrets.LEGISTAR_KEY }}
+          LEGISTAR_AGENT: ${{ secrets.LEGISTAR_AGENT }}
         run: Rscript update_legistar_appointments.R
 
       - name: Update legislative items
@@ -42,6 +43,7 @@ jobs:
         working-directory: code
         env:
           LEGISTAR_KEY: ${{ secrets.LEGISTAR_KEY }}
+          LEGISTAR_AGENT: ${{ secrets.LEGISTAR_AGENT }}
         run: Rscript update_legistar_legislative_items.R
 
       - name: Update meetings
@@ -49,6 +51,7 @@ jobs:
         working-directory: code
         env:
           LEGISTAR_KEY: ${{ secrets.LEGISTAR_KEY }}
+          LEGISTAR_AGENT: ${{ secrets.LEGISTAR_AGENT }}
         run: Rscript update_legistar_meetings.R
         
       - name: Commit results

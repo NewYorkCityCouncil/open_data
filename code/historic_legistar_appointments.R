@@ -61,7 +61,8 @@ for (i in 1:length(list_data)) {
                              start_date,
                              "'+and+OfficeRecordStartDate+lt+datetime'",
                              end_date,
-                             "'&token=", legistar_key)) %>%
+                             "'&token=", legistar_key),
+                      user_agent(legistar_agent)) %>%
     `[[`('content') %>%
     rawToChar() %>%
     fromJSON() 

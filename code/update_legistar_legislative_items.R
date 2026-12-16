@@ -5,6 +5,9 @@ library(readr)
 legistar_key = Sys.getenv("LEGISTAR_KEY", unset = "LEGISTAR_KEY_PLACEHOLDER")
 if (legistar_key == "LEGISTAR_KEY_PLACEHOLDER" || legistar_key == "") stop("Legistar key not set")
 
+legistar_agent = Sys.getenv("LEGISTAR_AGENT", unset = "LEGISTAR_AGENT_PLACEHOLDER")
+if (legistar_agent == "LEGISTAR_AGENT_PLACEHOLDER" || legistar_agent == "") stop("Legistar agent not set")
+
 ########################################################################################
 # Created on: 11/12/2026
 #
@@ -54,7 +57,8 @@ matters = GET(paste0("https://webapi.legistar.com/v1/nyc/matters/",
                      "+or+MatterTypeName+eq+'Motion'",
                      "+or+MatterTypeName+eq+'Resolution'",
                      "+or+MatterTypeName+eq+'SLR')",
-                     "&token=", legistar_key)) %>%
+                     "&token=", legistar_key),
+              user_agent(legistar_agent)) %>%
   `[[`('content') %>%
   rawToChar() %>%
   fromJSON() 

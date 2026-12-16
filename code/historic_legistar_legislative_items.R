@@ -68,7 +68,8 @@ for (i in 1:length(list_data)) {
                        "+or+MatterTypeName+eq+'Motion'",
                        "+or+MatterTypeName+eq+'Resolution'",
                        "+or+MatterTypeName+eq+'SLR')",
-                       "&token=", legistar_key)) %>%
+                       "&token=", legistar_key),
+                user_agent(legistar_agent)) %>%
     `[[`('content') %>%
     rawToChar() %>%
     fromJSON() 
@@ -109,3 +110,5 @@ historic_data = historic_data %>%
 write_csv(historic_data, file.path("..", "data", "output", "legistar", 
                                    "legislative_items",
                                    paste0(Sys.Date(), "_legistar_legislative_items.csv")))
+write_csv(historic_data, file.path("..", "data", "output", "legistar", 
+                                   "legislative_items", "cumulative_legistar_legislative_items.csv"))

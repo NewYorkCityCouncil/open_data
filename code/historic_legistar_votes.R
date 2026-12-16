@@ -6,7 +6,7 @@ source("../../tokens.R")
 ########################################################################################
 # Created by: Anne Driscoll
 # Created on: 11/25/2026
-# Last edited on: 11/25/2026
+# Last edited on: 12/16/2026
 #
 # Get the history of committee meeting votes
 # events -> event items -> votes
@@ -21,7 +21,8 @@ get_legistar = function(path, query = list(), allow_404 = FALSE) {
                    query = c(query, list(token = legistar_key)),
                    times = 5, pause_base = 2,
                    terminate_on = c(400, 401, 403, 404),
-                   timeout(60))
+                   timeout(60),
+                   user_agent(legistar_agent))
   
   if (allow_404 && status_code(response) == 404) {return(tibble())}
   stop_for_status(response)
